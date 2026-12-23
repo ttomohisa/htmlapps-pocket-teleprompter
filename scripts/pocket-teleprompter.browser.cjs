@@ -18,8 +18,10 @@ const scrolled = page => byId(page, 'readerScroller').evaluate(node => node.scro
 
 async function setSwitch(page, id, checked) {
   const input = byId(page, id);
-  if (await input.isChecked() !== checked) await input.press('Space');
-  assert.equal(await input.isChecked(), checked);
+  // The actual click/tap target is the visible wrapping label; the input
+  // itself is transparent and intentionally has no pointer hit area.
+  if (await input.isChecked() !== checked) await page.locator('label.switch:has(#' + id + ')').click();
+  assert.equal(await input.isChecked(), checked, id + ' follows its visible switch');
 }
 
 async function choose(page, file) {
@@ -150,11 +152,17 @@ async function readerMode(page, lang, mobile, folder, complete) {
   await setSwitch(page, 'countdownToggle', false);
   await setSwitch(page, 'mirrorToggle', true);
   await setSwitch(page, 'cueToggle', true);
-  await page.locator('#alignButtons [data-align="center"]').click();
-  await byId(page, 'fontRange').press('Home');
+  const center = page.locator('#alignButtons [data-align="center"]');
+  await center.click();
+  await byId(page, 'fontRange').fill('30');
   await byId(page, 'speedModeLabel').click();
   await byId(page, 'speedRange').press('Home');
   assert.equal(await byId(page, 'speedValue').innerText(), '0.5×');
+  assert.equal(await center.getAttribute('aria-pressed'), 'true', 'center selected before starting');
+  assert.equal(await byId(page, 'fontRange').inputValue(), '30', 'font slider retains its value before starting');
+  assert.equal(await byId(page, 'fontValue').innerText(), '30', 'app accepted the text size before starting');
+  assert.ok(await byId(page, 'mirrorToggle').isChecked(), 'app retains mirror after setting pace and size');
+  assert.ok(await byId(page, 'cueToggle').isChecked(), 'cue stays selected before starting');
 
   await byId(page, 'startButton').click();
   await playingReader(page).waitFor();
@@ -343,7 +351,7 @@ async function profile(browser, file, lang, width, {full, complete}) {
     console.log('PASS', file, lang, width + 'x' + viewport.height, 'files, save/cancel/reload, countdown, native reader/touch or click, timing/seek/resize, repeat and clear');
   } catch (error) {
     await page.screenshot({ path: path.join(folder, 'failure.png') }).catch(() => {});
-    throw error;
+    throw new Error(file + ' / ' + lang + ' / ' + width + 'px: ' + error.message, { cause: error });
   } finally {
     await context.close();
   }
