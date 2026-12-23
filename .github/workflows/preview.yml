@@ -50,6 +50,15 @@ jobs:
         New-Item -ItemType Directory -Force -Path "test-results/mobile-layout" | Out-Null
         node scripts/mobile-layout.browser.cjs 2>&1 | Tee-Object -FilePath "test-results/mobile-layout/browser.log"
         if ($LASTEXITCODE -ne 0) { throw "Phone layout browser regression failed." }
+    - name: Exercise the offline editor and reader in Chromium
+      shell: pwsh
+      env:
+        NODE_PATH: ${{ runner.temp }}/mobile-layout-tests/node_modules
+      run: |
+        node scripts/pocket-teleprompter.browser.cjs dist/index.html dist/index.self-extract.html 2>&1 | Tee-Object -FilePath "test-results/mobile-layout/workflow.log"
+        if ($LASTEXITCODE -ne 0) { throw "Offline editor/reader browser regression failed." }
+        node scripts/reader-modes.browser.cjs dist/index.html dist/index.self-extract.html 2>&1 | Tee-Object -FilePath "test-results/mobile-layout/reader-modes.log"
+        if ($LASTEXITCODE -ne 0) { throw "Offline paragraph/card browser regression failed." }
     - name: Upload phone layout screenshots
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -17,7 +17,9 @@ test('target time range and version are consistent across code and release docum
   assert.match(read('README.ja.md'), /30秒〜20分/);
   assert.match(changelog, /Target time minimum to 30 seconds/);
   assert.match(changelog, new RegExp('## ' + config.version.replace(/\./g, '\\.') + ' - '));
-  assert.ok(app.includes('id="versionBadge">v' + config.version + '</span>'));
+  assert.ok(spec.includes('**Version:** ' + config.version));
+  assert.match(app, /<footer[\s\S]*?id="footerVersion"[\s\S]*?<\/footer>/);
+  assert.doesNotMatch(app.match(/<header[\s\S]*?<\/header>/)[0], /(?:versionBadge|footerVersion|buildVersion)/);
 });
 
 test('script-clearing semantics, import/export placement and mobile badge docs match implementation', () => {
@@ -34,11 +36,11 @@ test('script-clearing semantics, import/export placement and mobile badge docs m
   assert.match(read('VERIFY_OFFLINE.md'), /Replace outdated images before publication/);
 });
 
-test('release job validates both assets instead of silently skipping incomplete existing releases', () => {
+test('release job only publishes tested main version increases', () => {
   const workflow = read('.github/workflows/release.yml');
   assert.match(workflow, /branches: \[main\]/);
-  assert.match(workflow, /gh release create/);
-  assert.match(workflow, /gh release view \$env:RELEASE_TAG --json assets/);
-  assert.match(workflow, /\$assetNames -notcontains \$expected/);
-  assert.match(workflow, /dist\/index.self-extract.html/);
+  assert.match(workflow, /paths: \[app\.config\.json\]/);
+  assert.doesNotMatch(workflow, /workflow_dispatch|pull_request/);
+  assert.match(workflow, /ref: \$\{\{ github\.sha \}\}/);
+  assert.match(workflow, /check-repository\.ps1[\s\S]*?release\.cjs['"]\)\.publish/);
 });

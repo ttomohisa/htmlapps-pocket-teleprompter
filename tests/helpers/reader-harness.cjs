@@ -12,10 +12,14 @@ function loadApp(saved = {}, storageUnavailable = false, options = {}) {
   const elements = new Map(), documentEvents = {}, windowEvents = {}, timers = new Map(), frames = new Map(), downloads = [], blobs = new Map(), revoked = [];
   let now = 0, nextId = 0, stored = JSON.stringify({ countdown: false, fullscreen: false, wake: false, ...saved }), storageDenied = storageUnavailable;
   class Element {
-    constructor(id = '', tag = 'div') { this.id = id; this.tagName = tag.toUpperCase(); this._value = ''; this.textContent = ''; this.dataset = {}; this.events = {}; this.style = { setProperty() {} }; this.attrs = {}; this.files = []; this.open = false; this.hidden = false; this.disabled = false; this.scrollTop = 0; this.clientHeight = 800; this.offsetTop = 0; this.scrollHeight = 2400; const classes = new Set(); this.classList = { add: (...v) => v.forEach(x => classes.add(x)), remove: (...v) => v.forEach(x => classes.delete(x)), contains: x => classes.has(x), toggle: (x, on) => on ? classes.add(x) : classes.delete(x) }; }
+    constructor(id = '', tag = 'div') { this.id = id; this.tagName = tag.toUpperCase(); this._value = ''; this.children = []; this.textContent = ''; this.dataset = {}; this.events = {}; this.style = { setProperty() {} }; this.attrs = {}; this.files = []; this.open = false; this.hidden = false; this.disabled = false; this.scrollTop = 0; this.clientHeight = 800; this.offsetTop = 0; this.scrollHeight = 2400; const classes = new Set(); this.classList = { add: (...v) => v.forEach(x => classes.add(x)), remove: (...v) => v.forEach(x => classes.delete(x)), contains: x => classes.has(x), toggle: (x, on) => on ? classes.add(x) : classes.delete(x) }; }
+    set textContent(v) { this._textContent = String(v); this.children.length = 0; }
+    get textContent() { return this._textContent; }
+    get firstChild() { return this.id === 'readerContent' && this.textContent ? { nodeType: 3, textContent: this.textContent } : null; }
     set value(v) { this._value = this.tagName === 'TEXTAREA' ? String(v).replace(/\r\n?/g, '\n') : String(v); }
     get value() { return this._value; }
     setAttribute(k, v) { this.attrs[k] = String(v); }
+    removeAttribute(k) { delete this.attrs[k]; }
     closest(selector) { return selector.split(',').some(part => { part = part.trim(); return part.startsWith('#') ? this.id === part.slice(1) : part.startsWith('.') ? this.classList.contains(part.slice(1)) : part === '[contenteditable]' ? this.attrs.contenteditable != null : this.tagName.toLowerCase() === part; }) ? this : this.parentElement?.closest(selector) || null; }
     addEventListener(k, fn) { (this.events[k] ??= []).push(fn); }
     async fire(type, extra = {}) { for (const fn of this.events[type] || []) await fn({ target: this, currentTarget: this, preventDefault() {}, stopPropagation() {}, ...extra }); }
@@ -25,7 +29,7 @@ function loadApp(saved = {}, storageUnavailable = false, options = {}) {
     close() { this.open = false; }
     getBoundingClientRect() { return this.tagName === 'DIALOG' && !this.open ? { left: 0, top: 0, right: 0, bottom: 0 } : { left: 10, top: 10, right: 300, bottom: 300 }; }
     remove() { this.removed = true; }
-    append() {}
+    append(...children) { this.children.push(...children); }
   }
   for (const match of source.matchAll(/<([\w-]+)\b[^>]*\bid="([^"]+)"[^>]*>/g)) { const el = new Element(match[2], match[1]); for (const attr of match[0].matchAll(/([\w-]+)(?:="([^"]*)")?/g)) { el.attrs[attr[1]] = attr[2] ?? ''; if (attr[1] === 'class') el.classList.add(...attr[2].split(' ')); if (attr[1] === 'hidden' || attr[1] === 'disabled') el[attr[1]] = true; if (attr[1] === 'value') el.value = attr[2]; } elements.set(match[2], el); }
   if (elements.has('readingPosition')) { elements.get('readingPosition').parentElement = elements.get('readerNavigation'); elements.get('readingPositionLabel').parentElement = elements.get('readerNavigation'); }
@@ -41,6 +45,14 @@ function loadApp(saved = {}, storageUnavailable = false, options = {}) {
     const attr = { '[data-i18n]': ['data-i18n', 'i18n'], '[data-i18n-aria-label]': ['data-i18n-aria-label', 'i18nAriaLabel'] }[selector];
     return attr ? [...elements.values()].filter(el => { if (!el.attrs[attr[0]]) return false; el.dataset[attr[1]] = el.attrs[attr[0]]; return true; }) : [];
   }, getElementById: id => elements.get(id), createElement: tag => new Element('', tag), addEventListener: (k, fn) => documentEvents[k] = fn };
+  // Model line positions for selection state only; browser tests verify actual wrapped glyph geometry.
+  document.createRange = () => {
+    let offset = 0, node;
+    return {setStart(n, i) { node=n; offset=i; }, setEnd() {}, getBoundingClientRect() {
+      const lines=node.textContent.slice(0,offset).split(/\r\n|\r|\n/).length-1;
+      return {top: lines*(options.geometry?.lineHeight || 40)-elements.get('readerScroller').scrollTop};
+    }};
+  };
   const sandbox = { document, navigator: { language: 'en', ...(options.wakeRequest ? {wakeLock:{request:options.wakeRequest}} : {}) }, console, Blob, TextDecoder, TextEncoder, Uint8Array, ArrayBuffer, URL: { createObjectURL(blob) { const url = `blob:test-${++nextId}`; blobs.set(url, blob); return url; }, revokeObjectURL(url) { revoked.push(url); blobs.delete(url); } }, localStorage: { getItem() { if (storageDenied) throw Error('blocked'); return stored; }, setItem(_k, value) { if (storageDenied) throw Error('blocked'); stored = value; } }, setTimeout(fn, delay) { const id = ++nextId; timers.set(id, { fn, delay, due: now + delay }); return id; }, clearTimeout: id => timers.delete(id), requestAnimationFrame(fn) { const id = ++nextId; frames.set(id, fn); return id; }, cancelAnimationFrame: id => frames.delete(id), getComputedStyle: () => ({ paddingBottom: '496' }), performance: { now: () => now }, addEventListener(k, fn) { windowEvents[k] = fn; }, innerWidth: 1000 };
   sandbox.window = sandbox;
   vm.runInNewContext(source.match(/<script>\s*([\s\S]*?)<\/script>/)[1].replace('  })();', '  globalThis.probe={state,calculateTravel,applyPace,startPlayback,pausePlayback,finishReader,tick};})();'), sandbox);

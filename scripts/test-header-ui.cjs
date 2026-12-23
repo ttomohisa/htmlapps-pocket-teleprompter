@@ -5,7 +5,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const root = path.resolve(__dirname, '..');
-const config = JSON.parse(fs.readFileSync(path.join(root, 'app.config.json'), 'utf8'));
 const targets = process.argv.includes('--source-only') ? ['src/index.template.html'] :
   ['src/index.template.html', 'dist/index.html', 'dist/index.self-extract.html', 'pocket-teleprompter.html'];
 for (const target of targets) {
@@ -16,8 +15,14 @@ for (const target of targets) {
     assert.ok(payload, target + ': gzip payload exists');
     html = zlib.gunzipSync(Buffer.from(payload.trim(), 'base64')).toString('utf8');
   }
-  const css = html.match(/<style[^>]*>([\s\S]*?)<\/style>/)[1];
-  assert.doesNotMatch(css, /\.version-badge\s*\{[^}]*display\s*:\s*none/, target + ': version is not hidden on narrow screens');
-  assert.match(css, /\.version-badge\s*\{[^}]*flex\s*:\s*0 0 auto/, target + ': version does not shrink behind the title');
+  const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
+  assert.ok(header, target + ': contains a header');
+  assert.match(header, /id="brandName"/, target + ': common brand title hook');
+  assert.doesNotMatch(header, /(?:version-badge|versionBadge|footerVersion|buildVersion)/, target + ': no header version');
+  assert.match(html, /<footer[\s\S]*?id="footerVersion"[\s\S]*?<\/footer>/, target + ': desktop footer version');
+  const help = html.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)?.[0];
+  assert.match(help, /<details class="build-details">[\s\S]*?id="buildVersion"/, target + ': version in native About');
+  assert.match(help, /<time id="builtAt"(?:\s|>)/, target + ': actual build timestamp has a time element');
+  assert.match(help, /MIT License/, target + ': About license');
   console.log('PASS header UI: ' + target);
 }

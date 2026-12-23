@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - 2026-12-23
+
+- Match the shared Browser Kitty header, help, build information and desktop footer.
+- Simplify the editor, align the desktop editor and settings column, and keep the mobile start action reachable.
+- Jump to a paragraph while paused to rehearse a passage or restart a take from it. The Reading position slider remains available.
+- Read cue cards at your own pace in Cards mode on a phone or with keyboard navigation.
+- Keep local text files, saved settings, and the offline reading workflow compatible with previous versions.
+- Preserve subpixel scroll distance between animation frames so slow pacing continues to advance on browsers that round native scroll positions.
+- Keep keyboard focus within the reader while it is open and restore it on exit.
+- Verify the exact version-changing main commit, the published tag and the two uploaded HTML file digests; retain the existing asset filenames and labels.
+
 ## 1.0.6 - 2026-11-23
 
 - Simplify the script introduction and editor controls in Japanese and English.
