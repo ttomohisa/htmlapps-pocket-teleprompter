@@ -2,7 +2,7 @@
 
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-pocket-teleprompter/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-pocket-teleprompter/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-0ea5e9)](https://ttomohisa.github.io/htmlapps-pocket-teleprompter/)
+[![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-16624F)](https://ttomohisa.github.io/htmlapps-pocket-teleprompter/)
 
 [English README](README.md)
 
@@ -15,6 +15,8 @@
 最初のHTMLを読み込んだ後、原稿編集・スクロール・保存・左右反転・時間計算などは端末内で処理されます。入力した原稿をアプリがサーバーへ送信することはありません。
 
 [![Pocket Teleprompterの画面](assets/screenshot.png)](https://ttomohisa.github.io/htmlapps-pocket-teleprompter/)
+
+[スマホの原稿画面](assets/screenshot-mobile-editor.png) · [一時停止中の読み位置](assets/screenshot-mobile.png)
 
 ## 主な機能
 
@@ -43,7 +45,9 @@
 4. **テレプロンプターを開始** を押します。
 5. 中央をタップすると停止・再開、左右の端をタップすると速度を調整できます。
 
-基本機能は `file://` で直接開いた場合でも利用できます。画面起動ロックや全画面表示はブラウザー・開き方によって利用できない場合があります。
+スマートフォンでは設定をスクロールしても開始ボタンを使えます。「使い方と注意事項」の末尾にアプリ情報（バージョン、MITライセンス、ビルドUTC）を掲載しています。
+
+基本機能は `file://` で直接開いた場合でも利用できます。画面スリープ防止や全画面表示はブラウザー・開き方によって利用できない場合があります。
 
 ## 原稿ファイル
 
@@ -86,7 +90,7 @@
 
 ## GitHub Release
 
-新しいバージョンを`main`へマージすると、リリース用のワークフローがビルドを検査し、`app.config.json`のバージョンでタグを作成して、通常版と自己展開版のHTMLをGitHub Releaseへ登録します。既存タグは上書きしません。タグがあっても必要な配布ファイルが不足している場合は、成功扱いにせずエラーを報告します。
+新しいバージョンを`main`へマージすると、リリース用のワークフローがビルドを検査し、`app.config.json`のバージョンでタグを作成して、通常版と自己展開版のHTMLをGitHub Releaseへ登録します。mainのバージョンが上がった場合だけ公開し、そのコミットをタグで指すことと、アップロードした2ファイルのハッシュを確認します。配布ファイル名は `index.html` と `index.self-extract.html` です（表示ラベルにはバージョンが付きます）。既存タグは移動せず、成功済みのリリースは変更しません。
 
 ## 開発とビルド
 

@@ -13,6 +13,21 @@ To verify:
 5. Reload and confirm the script is restored when localStorage is available.
 6. Verify no runtime network request is made.
 
+## Automated Chromium regression
+
+After building both variants, run these from the repository root with Playwright available:
+
+```text
+node scripts/mobile-layout.browser.cjs
+node scripts/pocket-teleprompter.browser.cjs dist/index.html dist/index.self-extract.html
+```
+
+The existing preview build runs the same checks using its pinned Chromium. The layout matrix covers Japanese and English from 320px and 393×252 landscape to desktop, including both relevant breakpoint pairs (520/521px and 820/821px), and captures the editor and About dialog. The workflow runs offline against both readable and self-extract HTML, with real editor, file chooser, download, reader and keyboard controls. It checks UTF-8 import and export, replacement cancellation, malformed/oversized input, stale file reads, local save/reload/clear, mirror/alignment, countdown cancellation, elapsed time while paused, target-time seeking, touch emulation and focus in the reader.
+
+The minimum 0.5× speed should keep moving at about 18 CSS pixels per second, and the 20-minute target should continue to advance even when a frame moves less than one pixel. The 30-second target should reach the finish screen. Finishing focuses Restart: the next Tab reaches Exit, not the hidden reader toolbar.
+
+This covers simulated Fullscreen/Wake Lock/storage failures, not a successful hardware wake lock or physical-device behavior. Native mobile browser chrome, OS picker cancellation, a physical beam-splitter and speech delivery remain manual checks.
+
 ## Reading position checks (manual browser/device verification)
 
 These are manual checks, separate from the deterministic Node runtime tests.
@@ -30,7 +45,8 @@ These are manual checks, separate from the deterministic Node runtime tests.
 - Scroll to the final Important notes/Cautions item and verify the entire text and bottom padding can be reached. Tab to the named Help scroll area, check its visible focus, and use PageDown/End to reach the bottom.
 - Close with the header button and Escape, then reopen repeatedly. Confirm focus returns to Help and closed dialogs stay hidden.
 - On desktop, confirm the local-processing badge uses the PDF Fill & Sign shield-check geometry in both languages. At widths of 820px or less, confirm the badge is hidden.
-- Repeat Help checks for the readable and self-extract release files; the Node tests cover CSS/markup contracts, not native layout.
+- In Help, open About this app with Enter, open and close the nested MIT license with Space, and verify the end of the license can be reached. The visible UTC minute should match the actual build manifest; the time element retains the full build timestamp.
+- Repeat Help checks for the readable and self-extract release files. Close with Escape, × and a click on the backdrop, and check that focus returns to Help.
 
 ## Accessible controls and keyboard help
 
@@ -44,4 +60,4 @@ These are manual checks, separate from the deterministic Node runtime tests.
 - Trigger an invalid .txt-file warning, then switch from English to Japanese and back; the existing warning must change language without reselecting the file.
 - Confirm README.md, README.ja.md, APP_SPEC.md and CHANGELOG.md agree on the 30-second–20-minute Target time range and the collapsed download controls.
 - Compare README screenshots against the final Japanese/English UI. Replace outdated images before publication; automated tests do not verify screenshot freshness.
-- After merge, inspect the v1.0.6 GitHub Release, its commit tag, and both downloadable HTML assets. The PR preview cannot prove that a future main-branch release has been published.
+- After merge, inspect the v1.1.0 GitHub Release, its commit tag, and both downloadable HTML assets. The PR preview cannot prove that a future main-branch release has been published.

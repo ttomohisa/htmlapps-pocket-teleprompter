@@ -80,7 +80,7 @@ test('Help omits internal layout and focus audit prose', () => {
 
 test('reader keeps its independent body overflow lifecycle', () => {
   assert.match(source, /document\.body\.style\.overflow='hidden';prepareReader\(\)/);
-  assert.match(source, /updateReaderLabels\(\);document\.body\.style\.overflow='';try/);
+  assert.match(source, /updateReaderLabels\(\);document\.body\.style\.overflow='';/);
 });
 
 function phoneCss(css, width) {
@@ -106,14 +106,14 @@ test('compact phone layouts hide only the informational footer, not the Start ac
   assert.doesNotMatch(source.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)[0], /<(?:button|input|select)\b/);
 });
 
-test('hero explains the teleprompter without a headline or repeated privacy promise', () => {
+test('the single purpose line explains the teleprompter without a hero headline or repeated privacy promise', () => {
   const intro = source.match(/<div class="page-intro">([\s\S]*?)<div class="privacy-badge">/)[1];
   assert.doesNotMatch(intro, /<h[1-6]\b|pageTitle/);
   assert.match(intro, /data-i18n="pageLead"/);
-  assert.match(intro, /自動でスクロール/);
+  assert.match(intro, /撮影・スピーチの原稿を自動スクロール/);
+  assert.match(source, /Auto-scroll scripts for speeches and recordings\./);
   assert.doesNotMatch(intro, /外部へ送信されません/);
-  assert.match(source, /brandMeta:'原稿の自動スクロール表示'/);
-  assert.match(source, /brandMeta:'Auto-scrolling script display'/);
+  assert.doesNotMatch(source.match(/<header[\s\S]*?<\/header>/)[0], /data-i18n="brandMeta"/);
 });
 
 test('desktop begins above settings and the existing mobile start remains fixed', () => {
@@ -137,7 +137,12 @@ test('opening a text file stays by the editor heading while downloading is colla
   assert.doesNotMatch(source, /id="paceModeHelp"|id="fontSizeHelp"|aria-describedby="(?:paceModeHelp|fontSizeHelp)"/);
 });
 
-test('unexecuted fallback header version matches the configured release', () => {
-  const config = JSON.parse(read('app.config.json'));
-  assert.ok(source.includes('id="versionBadge">v' + config.version + '</span>'));
+test('Help ends with a closed native About and keyboard clicks are not mistaken for its backdrop', () => {
+  const help = source.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)[0];
+  assert.match(help, /<details class="build-details">[\s\S]*?<\/details>\s*(?:<!--\s*APP:HELP:END\s*-->\s*)?<\/div>\s*<\/dialog>$/);
+  assert.match(help, /id="buildVersion"/);
+  assert.match(help, /<time id="builtAt"/);
+  assert.match(help, /MIT License/);
+  assert.doesNotMatch(help, /<details class="build-details"[^>]*\bopen\b/);
+  assert.match(source, /(?:\$\('helpDialog'\)|helpDialog)\.addEventListener\('click',\s*(?:event|e)\s*=>\s*\{[^{}]*?(?:target\s*!==|target\s*===)/);
 });

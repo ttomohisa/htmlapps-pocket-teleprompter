@@ -29,11 +29,11 @@ The CSP blocks runtime network connections with `connect-src 'none'`.
 4. The reader calculates the scroll endpoint so the last line reaches the eye-line guide rather than scrolling through the trailing padding.
 5. Speed mode uses a direct pixels-per-second multiplier.
 6. Target-time mode calculates a rate from remaining scroll distance and remaining target time.
-7. `requestAnimationFrame` advances the scroll only while playback is active.
+7. `requestAnimationFrame` advances the scroll only while playback is active. Keep the signed subpixel remainder after native scrollTop rounding and add it to the next frame; reset the remainder when starting/resuming or recomputing travel.
 8. Elapsed time, estimated remaining time, and progress are updated from the same scroll state.
 9. While paused, the native Reading position range seeks to a clamped fraction of the current scroll endpoint without resetting elapsed time. Manual paused scroll and seek recalculate pace, then update displays; 100% enters the existing finish flow.
 10. The runtime caches normalized progress before reflow. Resize measures the new endpoint, restores that progress, then recalculates pace and displays; geometry guards in frame/scroll/seek/pause/resume paths prevent an early native scroll clamp from replacing the cache. Speed mode is still `36 * speed`; target mode keeps the `max(5, duration - elapsed)` floor.
-11. Startup owns a generation token across Fullscreen/countdown awaits and its layout callback. Closing invalidates those callbacks. Position controls remain hidden and disabled while starting, playing, closed or finished. Input controls and composition events retain their native keyboard behavior.
+11. Startup owns a generation token across Fullscreen/countdown awaits and its layout callback. Closing invalidates those callbacks. Position controls remain hidden and disabled while starting, playing, closed or finished. Input controls and composition events retain their native keyboard behavior. While the reader is open the editor, header and footer are inert; on exit return focus to Start without reopening an older session.
 
 ## Progressive browser capabilities
 

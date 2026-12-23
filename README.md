@@ -2,7 +2,7 @@
 
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-pocket-teleprompter/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-pocket-teleprompter/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-0ea5e9)](https://ttomohisa.github.io/htmlapps-pocket-teleprompter/)
+[![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-16624F)](https://ttomohisa.github.io/htmlapps-pocket-teleprompter/)
 
 [日本語版 README](README.ja.md)
 
@@ -15,6 +15,8 @@ A browser-based teleprompter for video recordings and speeches. It displays your
 The initial HTML is delivered by GitHub Pages. Script editing, scrolling, local saving, mirroring, timing, and reader controls run on the device. The script is not uploaded by the app.
 
 [![Pocket Teleprompter screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-pocket-teleprompter/)
+
+[Phone editor](assets/screenshot-mobile-editor.png) · [Paused reader and reading position](assets/screenshot-mobile.png)
 
 ## Features
 
@@ -42,6 +44,8 @@ The initial HTML is delivered by GitHub Pages. Script editing, scrolling, local 
 3. Adjust the pace and display settings if needed.
 4. Tap **Start teleprompter**.
 5. Tap the center to pause/resume. Use the left/right edge to adjust pace.
+
+The editor keeps Start accessible while scrolling the phone settings. The Help dialog ends with About this app, including the version, MIT license and UTC build time.
 
 Core functions can run from a local `file://` copy. Screen Wake Lock and Fullscreen support depend on the browser and page context.
 
@@ -84,7 +88,7 @@ The repository includes workflows for building and publishing the standalone HTM
 
 ## GitHub Release
 
-When a new version is merged into `main`, the release workflow checks the build, creates the `vMAJOR.MINOR.PATCH` tag from `app.config.json`, and publishes the readable and self-extracting HTML files to GitHub Releases. Existing tags are not replaced. If a tag exists without the expected Release assets, the workflow reports an error instead of silently skipping publication.
+When a new version is merged into `main`, the release workflow checks the build, creates the `vMAJOR.MINOR.PATCH` tag from `app.config.json`, and publishes the readable and self-extracting HTML files to GitHub Releases. The workflow runs only when a version increases in a main-branch push, tags that exact commit, and checks the two uploaded file digests. The downloads are named `index.html` and `index.self-extract.html`, with versioned display labels. Existing tags are never moved; rerunning a successful original workflow leaves the release intact.
 
 ## Development and build
 

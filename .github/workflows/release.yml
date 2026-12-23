@@ -1,11 +1,12 @@
 name: Release versioned HTML
+
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+    paths: [app.config.json]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-versioned-html
@@ -15,52 +16,37 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - name: Check version increase and existing release
+        id: version
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const tag = await require('./.github/scripts/release.cjs').prepare({github, context});
+            core.setOutput('tag', tag);
+            if (!tag) core.notice('No new version to publish.');
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.version.outputs.tag != ''
         with:
           node-version: 24
       - name: Build and verify the exact main revision
+        if: steps.version.outputs.tag != ''
         shell: powershell
         run: ./scripts/check-repository.ps1
-      - name: Read configured release version
-        id: version
-        shell: pwsh
-        run: |
-          $config = Get-Content -Raw -Encoding UTF8 app.config.json | ConvertFrom-Json
-          "tag=v$($config.version)" >> $env:GITHUB_OUTPUT
-      - name: Publish tag and HTML assets if version is new
-        shell: pwsh
+      - name: Test release guard before publishing
+        if: steps.version.outputs.tag != ''
+        run: node --test tests/release-contract.test.cjs
+      - name: Publish and verify the exact tag and both HTML downloads
+        if: steps.version.outputs.tag != ''
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.version.outputs.tag }}
-        run: |
-          $tagExists = git ls-remote --tags origin "refs/tags/$env:RELEASE_TAG"
-          if ($LASTEXITCODE -ne 0) { throw "Could not check existing tags" }
-          if ($tagExists) {
-            $existingRelease = gh release view $env:RELEASE_TAG --json assets
-            if ($LASTEXITCODE -ne 0) {
-              throw "Tag $env:RELEASE_TAG exists, but its GitHub Release is missing."
-            }
-            $assetNames = @(($existingRelease | ConvertFrom-Json).assets | ForEach-Object { $_.name })
-            $expectedAssets = @(
-              "pocket-teleprompter-$($env:RELEASE_TAG).html",
-              "pocket-teleprompter-$($env:RELEASE_TAG)-self-extract.html"
-            )
-            foreach ($expected in $expectedAssets) {
-              if ($assetNames -notcontains $expected) {
-                throw "Tag $env:RELEASE_TAG exists, but its GitHub Release is missing asset $expected."
-              }
-            }
-            Write-Host "Tag $env:RELEASE_TAG and both HTML Release assets already exist; no changes made."
-            exit 0
-          }
-          gh release create $env:RELEASE_TAG `
-            "dist/index.html#pocket-teleprompter-$env:RELEASE_TAG.html" `
-            "dist/index.self-extract.html#pocket-teleprompter-$env:RELEASE_TAG-self-extract.html" `
-            --target $env:GITHUB_SHA `
-            --title "Pocket Teleprompter $env:RELEASE_TAG" `
-            --generate-notes
-          if ($LASTEXITCODE -ne 0) { throw "GitHub Release creation failed" }
+        with:
+          script: await require('./.github/scripts/release.cjs').publish({github, context});

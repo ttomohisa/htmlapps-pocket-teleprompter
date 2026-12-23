@@ -343,7 +343,9 @@ for (const initial of ['en', 'ja']) test(`header labels and privacy stay localiz
     assert.equal(h.el('helpButton').attrs.title, help);
     const badge = h.document.querySelectorAll('[data-i18n]').find(el => el.dataset.i18n === 'localOnly');
     assert.equal(badge.textContent, ja ? '完全ローカル処理' : 'Fully local processing');
-    assert.equal(h.el('versionBadge').textContent, 'v' + require('../app.config.json').version);
+    const version = require('../app.config.json').version;
+    assert.equal(h.el('footerVersion').textContent, 'v' + version);
+    assert.equal(h.el('buildVersion').textContent, version);
     await h.el('helpButton').click(); assert.equal(h.el('helpDialog').open, true); h.el('helpDialog').close();
     await h.el('languageButton').click();
     assert.equal(h.saved().text, script); assert.equal(h.saved().lang, h.probe.state.lang);

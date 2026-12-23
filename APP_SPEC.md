@@ -3,7 +3,7 @@
 ## 1. Product identity
 
 - **Name:** Pocket Teleprompter
-- **Version:** 1.0.6
+- **Version:** 1.1.0
 - **Purpose:** Turn a smartphone or browser window into an installation-free teleprompter for speeches, video recording, interviews, presentations, and rehearsal.
 - **Primary users:** Smartphone users who need a teleprompter occasionally and do not want to install an app or upload a script.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -62,7 +62,7 @@ A user can paste a script, tune the reading experience, start a distraction-free
 
 - Mobile-first from 320px upward.
 - The informational page footer is hidden at widths of 520px or less and retained on wider screens. The local-processing badge is hidden at 820px or less. A bottom-fixed Start action remains available at 820px or less.
-- The editor remains conventional and calm; the reader becomes full-screen-like and distraction-free.
+- The editor remains conventional and calm; align its bottom with the reading-settings column on desktop without constraining user resizing. The reader becomes full-screen-like and distraction-free.
 - The primary mobile action is a fixed-bottom “Start teleprompter” button.
 - Advanced settings stay visible but compact instead of hiding basic controls behind multiple dialogs.
 - Reader controls are intentionally minimal and become more visible while paused.
@@ -96,9 +96,9 @@ Core editor and reader must work when opened via `file://`. Wake Lock and Fullsc
 - Start, countdown, automatic scroll, pause/resume, restart, exit, mirror, cue line, speed mode, and target-time mode work.
 - Changing font size does not corrupt progress or lose the script.
 - Reader reaches 100% and pauses at the end.
-- Japanese and English both fit at 360px width.
+- Japanese and English both fit at 320px width.
 - Help content documents local storage, Wake Lock/Fullscreen limitations, and tap controls.
 
 ## Header visibility
 
-Keep the header version visible on narrow smartphones without overlapping the app name or language/Help controls. Verify Japanese and English at 320px, 360px, 390px and desktop widths.
+Keep the app name at consistent type metrics across languages, without a version badge in the header. Verify Japanese and English at 320px, 360px, 390px and desktop widths. Help closes via ×, Escape or a genuine backdrop click. Its final collapsed About this app section shows the version, MIT license and the real UTC build timestamp. The informational desktop footer shows the version, license and repository link.
