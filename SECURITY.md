@@ -2,7 +2,7 @@
 
 Pocket Teleprompter is a local-first single-HTML application.
 
-- Script text is never uploaded by the application.
+- Script text is never uploaded by the application. Paragraph navigation and Cards are derived locally from the same plain text; pasted and imported text is not interpreted as HTML.
 - Script text and preferences may be stored in browser localStorage on the current device.
 - The runtime Content Security Policy contains `connect-src 'none'`.
 - There are no analytics, telemetry, remote fonts, CDN assets, or third-party runtime libraries.

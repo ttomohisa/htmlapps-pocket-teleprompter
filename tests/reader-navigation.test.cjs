@@ -291,7 +291,7 @@ test('exit/reopen and import/Clear preserve literal text, settings, file behavio
   await h.el('clearButton').click(); await h.el('confirmCancel').click(); assert.equal(h.el('scriptInput').value, '置換 😀');
   await h.el('clearButton').click(); await h.el('confirmOk').click(); assert.equal(h.el('scriptInput').value, '');
   assert.equal(h.el('fileNameInput').value, 'pocket-teleprompter.txt');
-  assert.deepEqual(Object.keys(h.saved()).sort(), ['lang','text','paceMode','speed','duration','fontSize','align','mirror','cue','countdown','wake','fullscreen'].sort());
+  assert.deepEqual(Object.keys(h.saved()).sort(), ['lang','text','readerMode','paceMode','speed','duration','fontSize','align','mirror','cue','countdown','wake','fullscreen'].sort());
 });
 
 // Removing the one-second countdown interval must start playback too soon.
@@ -390,4 +390,142 @@ test('F shortcut tolerates unavailable, synchronous and async Fullscreen API fai
   assert.equal(await h.key('f'), true, 'rejected fullscreen requests must be handled');
   await Promise.resolve();
   assert.equal(h.probe.state.playing, true);
+});
+
+const retakeScript = '  😀 導入\r\n同じ段落\r\n　\t\r\n  二つ目\n本文\n\n最後  ';
+
+async function chooseParagraph(h, index) {
+  h.el('paragraphSelect').value = String(index);
+  await h.el('paragraphSelect').fire('change');
+}
+
+test('paused paragraph choices preserve CRLF, ordinary line breaks, glyph offsets and elapsed time', async () => {
+  const geometry = {lineHeight: 40};
+  const h = loadApp({text: retakeScript, paceMode:'duration', duration:180, lang:'ja'}, false, {geometry});
+  assert.equal(h.probe.state.readerMode,'scroll');
+  await h.el('startButton').click(); h.frame();
+  assert.equal(h.el('readerNavigation').hidden,true);
+  assert.equal(h.el('readerContent').textContent,retakeScript.trim());
+  assert.deepEqual(Array.from(h.probe.state.paragraphs, ({start,end})=>retakeScript.trim().slice(start,end)), ['😀 導入\r\n同じ段落','  二つ目\n本文','最後']);
+  await pause(h, 51000);
+  assert.equal(h.el('paragraphSeek').hidden,false);
+  assert.equal(h.el('paragraphGroupWrap').hidden,true);
+  assert.deepEqual(h.el('paragraphSelect').children.map(option=>option.textContent), ['段落を選ぶ','1. 😀 導入','2. 二つ目','3. 最後']);
+  await chooseParagraph(h,1);
+  assert.equal(h.el('paragraphSelect').value,'');
+  assert.equal(h.el('readerScroller').scrollTop,120);
+  assert.equal(h.probe.state.paragraphAnchor,1);
+  assert.equal(h.probe.state.elapsedMs,51000);
+  assert.equal(h.probe.state.playing,false);
+  near(h.probe.state.pxPerSec,(h.probe.state.endScroll-120)/129);
+  assert.equal(await h.key('ArrowDown',{target:h.el('paragraphSelect')}),false);
+  assert.equal(await h.key('ArrowRight',{target:h.el('paragraphSelect')}),false);
+  geometry.lineHeight=55; h.windowEvents.resize();
+  assert.equal(h.el('readerScroller').scrollTop,165,'Retake paragraph stays anchored on reflow');
+  await seek(h,20);assert.equal(h.probe.state.paragraphAnchor,null);
+  await chooseParagraph(h,2);assert.equal(h.probe.state.ended,false);
+  h.el('readerScroller').scrollTop-=15;await h.el('readerScroller').fire('scroll');
+  assert.equal(h.probe.state.paragraphAnchor,2,'a delayed geometry scroll is not a new user intent');
+  await h.el('readerScroller').fire('wheel',{deltaY:-15});
+  h.el('readerScroller').scrollTop-=15;await h.el('readerScroller').fire('scroll');
+  assert.equal(h.probe.state.paragraphAnchor,null,'deliberate native scroll releases the anchor');
+  await chooseParagraph(h,1);await h.el('readerPause').click();
+  assert.equal(h.probe.state.playing,true);assert.equal(h.probe.state.paragraphAnchor,null);
+  assert.equal(h.probe.state.elapsedMs,51000);
+});
+
+test('native paragraph groups keep every section available without listing them all at once', async () => {
+  const entries=Array.from({length:513},(_,i)=>`Paragraph ${i+1} ${'📢'.repeat(68)}`);
+  const h = loadApp({text:entries.join('\n\n'),lang:'en'});
+  await h.el('startButton').click();h.frame();await pause(h);
+  assert.equal(h.probe.state.paragraphs.length,513);
+  assert.equal(h.el('paragraphGroupWrap').hidden,false);
+  assert.deepEqual(h.el('paragraphGroup').children.map(option=>option.textContent),['1–256','257–512','513–513']);
+  assert.equal(h.el('paragraphSelect').children.length,257);
+  assert.match(h.el('paragraphSelect').children[1].textContent,/^1\. Paragraph 1 .*…$/u);
+  h.el('paragraphGroup').value='2';await h.el('paragraphGroup').fire('change');
+  assert.equal(h.el('paragraphSelect').children.length,2);
+  assert.equal(h.el('paragraphSelect').children[1].value,'512');
+  assert.match(h.el('paragraphSelect').children[1].textContent,/^513\. Paragraph 513 /);
+  await chooseParagraph(h,512);
+  assert.equal(h.probe.state.paragraphAnchor,512);
+  await h.el('readerScroller').fire('scroll');
+  assert.equal(h.probe.state.ended,false,'a last paragraph beyond synthetic travel stays paused at the endpoint');
+});
+
+test('manual cards are opt-in, bounded, literal and restart without retaining a position', async () => {
+  const text='Opening\nwith line\n\n<script>literal 😀</script>\n\nLast';
+  const h=loadApp({text,readerMode:'not-a-mode',paceMode:'duration',duration:240,mirror:true,cue:false,lang:'en'});
+  assert.equal(h.probe.state.readerMode,'scroll');
+  await h.el('cardReaderMode').click();
+  assert.equal(h.el('paceSettings').hidden,true);
+  assert.equal(h.el('cardReaderMode').attrs['aria-pressed'],'true');
+  assert.equal(h.saved().readerMode,'cards');assert.equal(h.saved().duration,240);
+  await h.el('startButton').click();h.frame(10000);
+  assert.equal(h.probe.state.playing,false);assert.equal(h.probe.state.elapsedMs,0);
+  assert.equal(h.el('readerContent').textContent,'Opening\nwith line');
+  assert.equal(h.el('readerContent').classList.contains('mirror'),true);
+  assert.equal(h.el('readerView').classList.contains('hide-cue'),true);
+  assert.equal(h.el('readerScroller').attrs.tabindex,'0');
+  assert.equal(h.el('readerTime').hidden,true);assert.equal(h.el('readerPause').hidden,true);
+  assert.equal(h.el('readerNavigation').hidden,true);assert.equal(h.el('cardNavigation').hidden,false);
+  assert.equal(h.el('cardPosition').textContent,'1 / 3');assert.equal(h.el('previousCardButton').disabled,true);
+  await h.key('ArrowLeft');assert.equal(h.probe.state.cardIndex,0);
+  h.el('readerScroller').scrollTop=210;
+  await h.key('PageDown');assert.equal(h.el('readerContent').textContent,'<script>literal 😀</script>');
+  assert.equal(h.el('readerScroller').scrollTop,0);assert.equal(h.el('cardPosition').textContent,'2 / 3');
+  await h.el('readerView').fire('click',{clientX:950});assert.equal(h.probe.state.cardIndex,1);assert.equal(h.probe.state.duration,240);
+  assert.equal(await h.key('ArrowDown',{target:h.el('readerScroller')}),false);
+  assert.equal(await h.key(' ',{target:h.el('readerScroller')}),false);
+  await h.el('nextCardButton').focus();await h.el('nextCardButton').click();
+  assert.equal(h.el('nextCardButton').disabled,true);assert.equal(h.document.activeElement,h.el('previousCardButton'));
+  await h.key('ArrowRight');assert.equal(h.probe.state.cardIndex,2);assert.equal(h.probe.state.ended,false);
+  await h.key('r');assert.equal(h.el('cardPosition').textContent,'1 / 3');
+  await h.el('nextCardButton').click();await h.key('Escape');
+  assert.equal(h.document.activeElement,h.el('startButton'));assert.equal(h.saved().text,text);assert.equal('cardIndex' in h.saved(),false);
+  await h.el('startButton').click();assert.equal(h.el('cardPosition').textContent,'1 / 3');
+  await h.el('readerExit').click();await h.el('scrollReaderMode').click();
+  assert.equal(h.el('paceSettings').hidden,false);assert.equal(h.saved().duration,240);
+  await h.el('startButton').click();assert.equal(h.el('readerContent').textContent,text);assert.equal(h.el('readerScroller').attrs.tabindex,undefined);
+});
+
+test('manual mode keeps the screen awake only for a foreground reader without starting playback', async () => {
+  const locks=[];
+  const h=loadApp({text:'One\n\nTwo',readerMode:'cards',wake:true},false,{wakeRequest:async()=>{
+    const lock={released:0,addEventListener(){},async release(){this.released++}};locks.push(lock);return lock;
+  }});
+  await h.el('startButton').click();
+  assert.equal(locks.length,1);assert.equal(h.probe.state.playing,false);
+  h.document.visibilityState='hidden';h.documentEvents.visibilitychange();
+  assert.equal(locks[0].released,1);assert.equal(h.el('cardPosition').textContent,'1 / 2');
+  h.document.visibilityState='visible';h.documentEvents.visibilitychange();await Promise.resolve();
+  assert.equal(locks.length,2);await h.el('readerExit').click();assert.equal(locks[1].released,1);
+});
+
+
+test('quickly opening Cards after auto-scroll cannot leak its tap or speed feedback', async () => {
+  const h=await reader();
+  await h.key('ArrowRight');
+  assert.equal(h.el('tapHint').classList.contains('show'),true);
+  assert.equal(h.el('readerFeedback').classList.contains('show'),true);
+  assert.equal(h.el('cardModeHint').hidden,true);
+  await h.el('readerExit').click();await h.el('cardReaderMode').click();
+  assert.equal(h.el('cardModeHint').hidden,false);
+  await h.el('startButton').click();
+  assert.equal(h.el('tapHint').classList.contains('show'),false);
+  assert.equal(h.el('readerFeedback').classList.contains('show'),false);
+});
+
+test('late wrapping rechecks the anchored line, but late geometry does not undo a real wheel scroll', async () => {
+  const geometry={lineHeight:40};
+  const h=loadApp({text:retakeScript},false,{geometry});
+  const scroller=h.el('readerScroller');scroller.clientWidth=320;
+  await h.el('startButton').click();h.frame();await pause(h);
+  await chooseParagraph(h,1);assert.equal(scroller.scrollTop,120);
+  scroller.clientWidth=568;h.windowEvents.resize();h.frame();
+  geometry.lineHeight=55;h.frame();assert.equal(scroller.scrollTop,165,'the final settled line geometry wins');
+  await scroller.fire('wheel',{deltaY:500});
+  scroller.clientWidth=570;scroller.scrollTop=665;await scroller.fire('scroll');
+  assert.equal(scroller.scrollTop,665,'a late geometry measurement must not roll back a genuine wheel step');
+  assert.equal(h.probe.state.paragraphAnchor,null);
 });

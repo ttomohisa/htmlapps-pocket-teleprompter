@@ -10,8 +10,9 @@ To verify:
 2. Open `dist/index.html` directly.
 3. Paste a script and start the teleprompter.
 4. Test pause/resume, speed adjustment, mirror mode, and exit. Check Target time at 0:30, 1:00 and 20:00; decreasing from 0:30 must stay at 0:30.
-5. Reload and confirm the script is restored when localStorage is available.
-6. Verify no runtime network request is made.
+5. Pause and seek to a paragraph, then switch to Cards and try navigating the same script without automatic scrolling.
+6. Reload and confirm the script is restored when localStorage is available.
+7. Verify no runtime network request is made.
 
 ## Automated Chromium regression
 
@@ -39,6 +40,14 @@ These are manual checks, separate from the deterministic Node runtime tests.
 - Verify the slider is absent during startup/countdown/playback, and that canceling startup then reopening cannot resume an old session.
 - Recheck UTF-8 Open/Save, text composition, mirror/alignment, optional Fullscreen/Wake Lock, and offline loading for root/readable/self-extract files. Open .txt sits beside the editor heading; Save script as text is collapsed until opened. Confirm export feedback appears near the action.
 
+## Paragraph navigation and Cards
+
+- Use a plain-text script with three passages separated by blank lines. Include Japanese, emoji, punctuation and literal `<b>text</b>`. Confirm that the app shows literal text and that exporting the script preserves its original content.
+- In Speed and Target time, pause after reading the first paragraph, select a different paragraph, and confirm its start is visible, playback remains paused and elapsed time is unchanged. Resume, pause and choose again; rotate the display and check the progress and timing. Check that a single-paragraph script still supports the Reading position slider.
+- Start Cards with the same script. Let the optional opening countdown finish, then wait without pressing anything: the card must not advance. Go forward and back, check the first/last boundaries, and try a card taller than the phone display. Tab to the script area and use Up/Down or Home/End to scroll within it; Page Up/Page Down should still navigate cards. No text may be inaccessible.
+- Check Cards by touch, arrow keys and Page Up/Page Down; try R from the last card. Return to Auto-scroll to confirm pause/resume, edge pace controls and the slider still work. Test reload in both release variants: the reading mode may persist, but paragraph and card positions are not saved. Also check that older saved data defaults to Auto-scroll without losing the script or its pace settings.
+- Include blank and whitespace-only separators, CRLF text and a script of more than 256 paragraphs; verify the final paragraph is selectable. Repeat at 320px, in landscape, and in both languages. Test any physical presentation remote separately from simulated keyboard input.
+
 ## Help and local-processing badge
 
 - Open Help in Japanese and English at 1440×1000, 1280×600, 500×700 and phone widths. Confirm the dialog stays within the viewport and the close button stays visible.
@@ -58,6 +67,7 @@ These are manual checks, separate from the deterministic Node runtime tests.
 ## Localized status and release documentation
 
 - Trigger an invalid .txt-file warning, then switch from English to Japanese and back; the existing warning must change language without reselecting the file.
-- Confirm README.md, README.ja.md, APP_SPEC.md and CHANGELOG.md agree on the 30-second–20-minute Target time range and the collapsed download controls.
+- Confirm README.md, README.ja.md, APP_SPEC.md and CHANGELOG.md agree on the 30-second–20-minute Target time range, the collapsed download controls, the paused paragraph picker and Cards mode.
 - Compare README screenshots against the final Japanese/English UI. Replace outdated images before publication; automated tests do not verify screenshot freshness.
+- Play the Japanese and English demo clips in `assets/`. Check that the labels for paragraph jumps and Cards match the final app. Browser Kitty’s site may serve separately published copies; check those after the site updates.
 - After merge, inspect the v1.1.0 GitHub Release, its commit tag, and both downloadable HTML assets. The PR preview cannot prove that a future main-branch release has been published.

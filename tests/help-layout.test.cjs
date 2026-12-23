@@ -110,8 +110,8 @@ test('the single purpose line explains the teleprompter without a hero headline 
   const intro = source.match(/<div class="page-intro">([\s\S]*?)<div class="privacy-badge">/)[1];
   assert.doesNotMatch(intro, /<h[1-6]\b|pageTitle/);
   assert.match(intro, /data-i18n="pageLead"/);
-  assert.match(intro, /撮影・スピーチの原稿を自動スクロール/);
-  assert.match(source, /Auto-scroll scripts for speeches and recordings\./);
+  assert.match(intro, /原稿を自動スクロール[^。]*カード送り/);
+  assert.match(source, /Auto-scroll a script[^.]*card by card\./);
   assert.doesNotMatch(intro, /外部へ送信されません/);
   assert.doesNotMatch(source.match(/<header[\s\S]*?<\/header>/)[0], /data-i18n="brandMeta"/);
 });
