@@ -78,6 +78,57 @@
     @media(max-width:520px){footer{display:none}.paragraph-seek select{font-size:16px}:root{--header-height:58px}.header-inner{padding:6px 12px;gap:6px}.brand-name{font-size:16px}.main{padding-top:11px}.page-intro{padding-bottom:10px}.page-intro p{font-size:13px}.card-head{display:block;padding:10px 12px 8px}.stats{justify-content:flex-start;padding-top:6px}.script-wrap{padding:0 12px 8px}.script-input{min-height:clamp(185px,40svh,280px);padding:12px;font-size:16px}.settings-card{padding:13px}.segmented button{min-height:44px}.range-row{grid-template-columns:44px minmax(0,1fr) 44px}.round-small{width:44px;height:44px}.reader-content{width:86vw;line-height:1.55}.reader-topbar{gap:7px;padding-left:8px;padding-right:8px}.reader-exit,.reader-icon-button{border-radius:10px}.reader-status strong{font-size:11px}.reader-status span{font-size:9px}.cue-line{left:3vw;right:3vw}.confirm-actions{grid-template-columns:1fr}.dialog-body{padding:16px 17px 24px}.about-row{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
     @media(max-width:360px){.brand{gap:8px}.brand-mark{width:34px;height:34px}.brand-name{font-size:15px}.main{padding-left:10px;padding-right:10px}.reader-status span{display:none}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -87,9 +138,9 @@
         <div class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#16624f"/><path d="M17 13h30l5 8v24H12V21l5-8Z" fill="none" stroke="#fff" stroke-width="3.8" stroke-linejoin="round"/><circle cx="32" cy="21" r="4.2" fill="#fff"/><path d="M19 30h26M19 36h22M19 42h17" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M25 45v6m14-6v6M21 53h22" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h1 class="brand-name" id="brandName">Pocket Teleprompter</h1>
       </div>
-      <div class="header-actions">
-        <button type="button" class="language-button" id="languageButton" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-        <button type="button" class="header-icon-button" id="helpButton" aria-label="使い方と注意事項" title="使い方と注意事項"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 9.2a2.4 2.4 0 0 1 4.6.9c0 1.8-2.4 2-2.4 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg></button>
+      <div class="header-actions" data-bk-actions>
+        <button type="button" class="language-button" id="languageButton" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+        <button type="button" class="header-icon-button" id="helpButton" aria-label="使い方と注意事項" title="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg></button>
       </div>
     </div>
   </header>
@@ -204,7 +255,7 @@
     <div class="sr-only" id="readerLive" aria-live="polite"></div>
   </div>
 
-  <dialog id="helpDialog" aria-labelledby="helpTitle">
+  <dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
     <div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button type="button" class="dialog-close" id="helpClose" data-close-dialog="helpDialog" data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
     <div class="dialog-body" tabindex="0" role="region" aria-labelledby="helpTitle">
       <!-- APP:HELP:BEGIN -->
