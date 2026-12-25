@@ -1,3 +1,18 @@
+function expandAboutSource() {
+  const script = "$t=[IO.File]::ReadAllText((Join-Path $PWD 'src/index.template.html'));" +
+    "$s=& ./scripts/expand-app-info.ps1 -Template $t;" +
+    "[Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($s)))";
+  const bytes = require('node:child_process').execFileSync('pwsh', ['-NoProfile','-Command',script],
+    {cwd: root, encoding:'utf8', maxBuffer: 12 * 1024 * 1024});
+  return Buffer.from(bytes, 'base64').toString('utf8');
+}
+
+function normalizeAboutBuild(value) {
+  return value.replace(/ data-built="\d{4}-\d\d-\d\d \d\d:\d\d UTC" data-revision="(?:[a-f0-9]{40})?"/g, ' data-built="BUILD_TIME" data-revision=""')
+    .replace(/(https:\/\/github\.com\/ttomohisa\/htmlapps-pocket-teleprompter)\/tree\/[0-9a-f]{40}(?=["<])/g, '$1')
+    .replace(/(<span data-bk-en>Built<\/span><\/dt><dd>)\d{4}-\d\d-\d\d \d\d:\d\d UTC<\/dd>/g, '$1BUILD_TIME</dd>');
+}
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -61,9 +76,9 @@ test('readable, root and compressed releases carry the source Help and badge mar
   const readable = read('dist/index.html');
   const wrapper = read('dist/index.self-extract.html');
   const decoded = zlib.gunzipSync(Buffer.from(wrapper.match(/const b='([^']+)'/)[1], 'base64')).toString('utf8');
-  const ui = html => html.slice(0, html.indexOf('<script id="appConfig"'));
+  const ui = html => normalizeAboutBuild(html.slice(0, html.indexOf('<script id="appConfig"')));
   for (const html of [readable, read('pocket-teleprompter.html'), decoded]) {
-    assert.equal(ui(html), ui(source));
+    assert.equal(ui(html), ui(expandAboutSource()));
   }
 });
 
@@ -139,10 +154,10 @@ test('opening a text file stays by the editor heading while downloading is colla
 
 test('Help ends with a closed native About and keyboard clicks are not mistaken for its backdrop', () => {
   const help = source.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)[0];
-  assert.match(help, /<details class="build-details">[\s\S]*?<\/details>\s*(?:<!--\s*APP:HELP:END\s*-->\s*)?<\/div>\s*<\/dialog>$/);
+  assert.match(help, /<details data-bk-about class="build-details">[\s\S]*?<\/details>\s*(?:<!--\s*APP:HELP:END\s*-->\s*)?<\/div>\s*<\/dialog>$/);
   assert.match(help, /id="buildVersion"/);
   assert.match(help, /<time id="builtAt"/);
   assert.match(help, /MIT License/);
-  assert.doesNotMatch(help, /<details class="build-details"[^>]*\bopen\b/);
+  assert.doesNotMatch(help, /<details data-bk-about class="build-details"[^>]*\bopen\b/);
   assert.match(source, /(?:\$\('helpDialog'\)|helpDialog)\.addEventListener\('click',\s*(?:event|e)\s*=>\s*\{[^{}]*?(?:target\s*!==|target\s*===)/);
 });

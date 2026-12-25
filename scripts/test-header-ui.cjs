@@ -21,7 +21,7 @@ for (const target of targets) {
   assert.doesNotMatch(header, /(?:version-badge|versionBadge|footerVersion|buildVersion)/, target + ': no header version');
   assert.match(html, /<footer[\s\S]*?id="footerVersion"[\s\S]*?<\/footer>/, target + ': desktop footer version');
   const help = html.match(/<dialog id="helpDialog"[\s\S]*?<\/dialog>/)?.[0];
-  assert.match(help, /<details class="build-details">[\s\S]*?id="buildVersion"/, target + ': version in native About');
+  assert.match(help, /<details data-bk-about class="build-details">[\s\S]*?id="buildVersion"/, target + ': version in native About');
   assert.match(help, /<time id="builtAt"(?:\s|>)/, target + ': actual build timestamp has a time element');
   assert.match(help, /MIT License/, target + ': About license');
   console.log('PASS header UI: ' + target);

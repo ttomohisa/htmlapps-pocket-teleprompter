@@ -17,6 +17,7 @@ foreach ($p in $placeholders) {
 }
 
 $generatedAt = [DateTimeOffset]::UtcNow.ToString('o')
+$template = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $template -Timestamp $generatedAt
 $manifest = [ordered]@{
     name = $config.name
     version = $config.version

@@ -129,6 +129,42 @@
     @media (max-width: 680px), (pointer: coarse) {
       [data-bk-actions] { column-gap: 8px; }
     }
+
+    /* Browser Kitty • application information, offline in this file */
+    [data-bk-footer],[data-bk-about]{--bk-rule:var(--line,#d8e0dc);--bk-accent:var(--accent,#096652);--bk-sub:var(--muted,#52635f)}
+    html[lang^="en"] [data-bk-ja],html:not([lang^="en"]) [data-bk-en]{display:none!important}
+    [data-bk-footer]{display:block;margin:24px auto 0;padding-top:0;color:var(--bk-sub);background:transparent;border:0;font-size:12px;font-weight:400;line-height:1.55;text-align:left}
+    [data-bk-footer] .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:auto;padding:8px 0 16px;border-top:1px solid var(--bk-rule)}
+    [data-bk-footer] .footer-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+    [data-bk-footer] a.footer-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:inherit;font-weight:500;text-decoration:none}
+    [data-bk-footer] .footer-link svg{width:16px;height:16px}
+    [data-bk-footer] a:hover,[data-bk-about] a:hover{text-decoration:underline}
+    [data-bk-panel="help"] [data-bk-about]{display:block;min-width:0;max-width:100%;margin:24px 0 0;padding:0;border:0;border-block:1px solid var(--bk-rule);border-radius:0;background:transparent;overflow-wrap:anywhere;text-align:left;line-height:1.6;font-size:14px}
+    [data-bk-about] summary,[data-bk-about] button[data-bk-copy]{min-height:44px;padding:8px 0;box-sizing:border-box;color:var(--bk-accent);cursor:pointer;font-size:13px;font-weight:600;line-height:1.6}
+    [data-bk-about]>summary{display:flex;align-items:center;gap:8px;min-height:48px;font-size:14px;list-style:none}
+    [data-bk-about]>summary::-webkit-details-marker{display:none}
+    [data-bk-about]>summary .about-icon{flex:none;width:20px;height:20px}
+    [data-bk-about]>summary .about-chevron{flex:none;width:18px;height:18px;margin-left:auto}
+    [data-bk-about][open]>summary .about-chevron{transform:rotate(180deg)}
+    [data-bk-about] details{padding:0;margin:0;border:0;border-top:1px solid var(--bk-rule);border-radius:0;background:transparent}
+    [data-bk-about] .bk-rights details{margin-left:8px}
+    [data-bk-about] .about-list{margin:0;padding:0}
+    [data-bk-about] .about-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding:8px 0;border:0;border-top:1px solid var(--bk-rule)}
+    [data-bk-about] .about-row dt{font-size:12px;color:var(--bk-sub);font-weight:400}
+    [data-bk-about] .about-row dd{min-width:0;margin:0 0 0 auto;text-align:right;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+    [data-bk-about] .bk-credit,[data-bk-about] .bk-source{font-size:12px;line-height:1.65;color:var(--bk-sub);margin:8px 0;overflow-wrap:anywhere}
+    [data-bk-about] .bk-source a{display:block;color:var(--bk-accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+    [data-bk-about] pre,[data-bk-about] pre.license-text{display:block;max-width:100%;max-height:none;margin:0 0 16px;padding:0;overflow:visible;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.65;color:inherit;background:transparent;text-align:left}
+    [data-bk-about] .bk-actions{padding:0 0 8px}
+    [data-bk-about] button[data-bk-copy]{display:inline-flex;align-items:center;gap:8px;margin:0;background:none;box-shadow:none;border:0;text-align:left;width:auto}
+    [data-bk-about] [role=status]{display:block;color:var(--bk-sub);font-size:13px}
+    [data-bk-about] [data-bk-select]{box-sizing:border-box;width:100%;font-size:14px;line-height:1.5;resize:vertical;padding:8px}
+    [data-bk-about] [hidden],[data-bk-footer] [hidden]{display:none!important}
+    [data-bk-about] :focus-visible,[data-bk-footer] a:focus-visible{outline:2px solid var(--bk-accent);outline-offset:-2px}
+    @media(max-width:820px){[data-bk-footer]{display:none!important}}
+    [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+    [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
+    @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
   </style>
 </head>
 <body>
@@ -210,9 +246,9 @@
   </main>
   <!-- APP:END -->
 
-  <footer id="editorFooter">
+  <footer data-bk-footer id="editorFooter">
     <div class="footer-inner">
-      <div class="footer-meta"><span id="footerVersion">v1.1.0</span><span aria-hidden="true">·</span><span>MIT License</span></div>
+      <div class="footer-meta"><span id="footerVersion">v1.1.0</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
       <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-pocket-teleprompter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.09c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.65 1.22 3.29.93.1-.73.4-1.22.71-1.5-2.49-.28-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.16-3.01-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.79 1.16 1.79 1.16 3.01 0 4.3-2.62 5.25-5.12 5.53.41.35.76 1.02.76 2.07v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
     </div>
   </footer>
@@ -268,7 +304,7 @@
       <h3 data-i18n="helpDisplayTitle">表示</h3><p data-i18n="helpDisplayText">左右反転はハーフミラー式のテレプロンプター向けです。視線ガイドは読み位置をカメラ寄りに保つための補助線です。全画面が使えないブラウザーでも本番画面は動作します。</p>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3><p data-i18n="helpPrivacyText">原稿と設定はLocalStorageが利用できる場合のみ端末内へ自動保存されます。外部送信、解析、広告用通信、カメラ・マイク・位置情報の利用はありません。</p>
       <h3 data-i18n="helpLimitTitle">注意事項</h3><ul><li data-i18n="helpLimit1">画面起動ロックやFull Screen APIはブラウザーや開き方によって利用できない場合があります。その場合もテレプロンプター本体は使えます。</li><li data-i18n="helpLimit2">共有端末では原稿がLocalStorageに残る可能性があります。利用後に「原稿を消去」するかブラウザーのサイトデータを削除してください。</li><li data-i18n="helpLimit3">目標時間はスクロール完了時刻の目安です。実際の話速や間の取り方までは判定しません。</li></ul>
-      <details class="build-details">
+      <details data-bk-about class="build-details">
         <summary>
           <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
           <span data-i18n="buildInfo">アプリ情報</span>
@@ -276,10 +312,10 @@
         </summary>
         <dl class="about-list">
           <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">1.1.0</dd></div>
-          <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+          <div class="about-row"><dt data-i18n="appLicense">本体ライセンス</dt><dd>MIT License</dd></div>
           <div class="about-row"><dt data-i18n="builtAtLabel">生成日時</dt><dd><time id="builtAt">—</time></dd></div>
         </dl>
-        <details class="license-details">
+        <details data-bk-license class="license-details">
           <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
           <pre class="license-text" id="appLicenseText">MIT License
 
@@ -303,6 +339,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
+        <div data-bk-info data-name="Pocket Teleprompter" data-version="1.1.0" data-built="2026-12-25 08:26 UTC" data-revision="" data-variant="">
+          <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
+          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-pocket-teleprompter" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-pocket-teleprompter</a></div>
+          <div class="bk-actions">
+            <button type="button" data-bk-copy>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+              <span data-bk-ja>バージョン情報をコピー</span><span data-bk-en>Copy version info</span>
+            </button>
+            <span role="status" aria-live="polite"></span>
+            <textarea data-bk-select hidden readonly rows="4" aria-label="Version info"></textarea>
+          </div>
+        </div>
       </details>
       <!-- APP:HELP:END -->
     </div>
@@ -322,7 +370,7 @@ SOFTWARE.</pre>
   <style>.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}</style>
 
   <script id="appConfig" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Pocket Teleprompter","nameJa":"Pocket Teleprompter","slug":"pocket-teleprompter","version":"1.1.0","description":"A privacy-friendly, installation-free teleprompter that runs entirely in the browser.","descriptionJa":"原稿を貼り付けてすぐ使える、インストール不要・端末内処理のテレプロンプターです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-pocket-teleprompter"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
-  <script id="buildManifest" type="application/json">{"name":"Pocket Teleprompter","version":"1.1.0","generatedAt":"2026-12-24T22:24:12.6645142+00:00","dependencyCount":0,"source":"src/index.template.html"}</script>
+  <script id="buildManifest" type="application/json">{"name":"Pocket Teleprompter","version":"1.1.0","generatedAt":"2026-12-25T08:26:44.2713427+00:00","dependencyCount":0,"source":"src/index.template.html"}</script>
   <script id="embeddedAssetBundle" type="application/octet-stream">e30=</script>
   <script>
   (()=>{
@@ -333,7 +381,7 @@ SOFTWARE.</pre>
         pause:"一時停止",resume:"再開",starting:"開始準備中…",scriptStatistics:"原稿の統計",decreaseSpeed:"速度を下げる",increaseSpeed:"速度を上げる",decreaseDuration:"目標時間を短くする",increaseDuration:"目標時間を長くする",decreaseFont:"文字を小さくする",increaseFont:"文字を大きくする",helpKeyboardTitle:"PCのキーボード操作",helpKeyboardContext:"本番画面で使えます（開始準備中や、入力欄・スライダーの操作中を除く）。",helpKeyboardSpace:"Space：自動スクロールの一時停止 / 再開。",helpKeyboardArrows:"← / →：自動スクロールを遅く / 速く。目標時間モードでは目標を30秒長く / 短くします。",helpKeyboardRestart:"R：最初から読み直します。",helpKeyboardFullscreen:"F：対応ブラウザーで全画面表示を試します。",helpKeyboardEscape:"Esc：原稿画面へ戻ります。全画面表示中は、まず全画面を解除し、もう一度Escを押します。",helpKeyboardControls:"ボタンにフォーカスがあるときのSpace / Enterは、そのボタンを実行します。読み位置スライダーにフォーカスがあるときは、矢印キーで位置を調整できます。",
         readingPosition:'読み位置',helpPosition:'一時停止中は「読み位置」で0〜100%の位置へ移動できます。経過時間はそのままで、目標時間モードは残り時間から速度を再計算します。100%で終了し、「最初から」でやり直せます。位置は保存されません。スライダー操作中は矢印キーで位置を調整できます。',
         openText:'.txtを開く',saveText:'.txtを保存',downloadScript:'テキストを保存',fileName:'保存ファイル名',close:'閉じる',replaceTitle:'原稿を置き換えますか？',replaceMessage:'現在の原稿と端末内の自動保存を、選んだファイルの内容で置き換えます。残したい原稿は先に.txtで保存してください。',replace:'置き換える',fileReading:'ファイルを読み込んでいます…',fileOpened:'原稿ファイルを開きました。',fileReview:'置き換えるか確認してください。',fileCanceled:'読み込みをキャンセルしました。現在の原稿はそのままです。',fileType:'.txtファイルを選んでください。',fileLarge:'1 MiB（1,048,576バイト）以下のファイルを選んでください。',fileInvalid:'UTF-8テキストとして読み込めません。UTF-8で保存した.txtファイルを選んでください。',fileEmpty:'ファイルに原稿がありません。現在の原稿はそのままです。',fileReadFailed:'ファイルを読み込めませんでした。もう一度選んでください。',fileDownloaded:'UTF-8テキストのダウンロードを開始しました。',fileSaveFailed:'保存を開始できませんでした。もう一度お試しください。',helpFilesTitle:'原稿ファイル',helpFilesText:'「.txtを開く」で1 MiBまでのUTF-8テキストを読み込めます。現在の原稿と異なる場合は置き換える前に確認します。改行は編集用に統一され、文字や段落はそのまま残ります。「.txtを保存」で現在の原稿をUTF-8で保存できます。ファイル名は変更でき、原稿は外部送信されません。',
-        buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'ライセンス',builtAtLabel:'生成日時',licenseTextTitle:'ライセンス全文',readerRegion:'テレプロンプター',
+        buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'本体ライセンス',builtAtLabel:'生成日時',licenseTextTitle:'ライセンス全文',readerRegion:'テレプロンプター',
         pageLead:'原稿を自動スクロール、またはカード送り。',localOnly:'完全ローカル処理',scriptTitle:'原稿',scriptHelp:'原稿を貼り付けるか、入力してください。',characters:'文字',lines:'行',estimated:'目安時間',savedLocally:'端末内に自動保存',savedNow:'保存しました',saving:'保存中…',saveFailed:'自動保存できません。.txtで保存してください。',clearScript:'原稿を消去',readingSettings:'表示と速度',paceMode:'スクロールの決め方',speedMode:'速度',durationMode:'目標時間',fontSize:'文字サイズ',alignment:'文字揃え',alignLeft:'左',alignCenter:'中央',mirror:'左右反転',mirrorHelp:'ハーフミラー式プロンプター向け。',cueLine:'視線ガイド',cueLineHelp:'カメラに近い位置へ薄いガイド線を表示。',countdown:'3秒カウントダウン',countdownHelp:'開始前に姿勢を整える時間を作ります。',wakeLock:'画面を消さない',wakeLockHelp:'対応環境では自動スクロールの再生中やカード表示中に画面スリープを防ぎます。',fullscreen:'全画面を試す',fullscreenHelp:'未対応でもテレプロンプター自体は利用できます。',startTeleprompter:'テレプロンプターを開始',ready:'準備完了',playing:'再生中',paused:'一時停止',tapToResume:'中央をタップして再開',slowerTap:'左：遅く',pauseTap:'中央：停止 / 再開',fasterTap:'右：速く',finished:'最後まで到達しました',finishedHelp:'もう一度読むか、原稿画面へ戻れます。',restart:'最初から',backToEditor:'原稿へ戻る',helpTitle:'使い方と注意事項',helpBasicTitle:'基本操作',helpBasic1:'原稿を貼り付け、速度や文字サイズを調整して「テレプロンプターを開始」を押します。',helpBasic2:'自動スクロールでは中央をタップして停止・再開し、左端で遅く、右端で速くできます。',helpBasic3:'「目標時間」では、原稿の最後が指定時間に来るようスクロール速度を自動計算します。',helpDisplayTitle:'表示',helpDisplayText: "左右反転はハーフミラー式のテレプロンプター向けです。視線ガイドは読み位置をカメラ寄りに保つための補助線です。全画面が使えないブラウザーでも本番画面は動作します。",helpPrivacyTitle:'プライバシー',helpPrivacyText:'原稿と設定はLocalStorageが利用できる場合のみ端末内へ自動保存されます。外部送信、解析、広告用通信、カメラ・マイク・位置情報の利用はありません。',helpLimitTitle:'注意事項',helpLimit1:'画面起動ロックやFull Screen APIはブラウザーや開き方によって利用できない場合があります。その場合もテレプロンプター本体は使えます。',helpLimit2:'共有端末では原稿がLocalStorageに残る可能性があります。利用後に「原稿を消去」するかブラウザーのサイトデータを削除してください。',helpLimit3:'目標時間はスクロール完了時刻の目安です。実際の話速や間の取り方までは判定しません。',clearConfirmTitle:'原稿を消去しますか？',clearConfirmMessage:'端末内に保存された原稿も削除されます。この操作は元に戻せません。',clearNotPersisted:'画面の原稿は消去しましたが、端末内の保存データを更新できませんでした。共有端末ではブラウザーのサイトデータを削除してください。',cancel:'キャンセル',clear:'消去する',emptyScript:'原稿を入力してから開始してください。',cleared:'原稿を消去しました',wakeUnavailable:'この環境では画面起動ロックを利用できません',fullscreenUnavailable:'この環境では全画面表示を利用できません',slower:'少し遅く',faster:'少し速く',targetLonger:'目標時間を30秒長く',targetShorter:'目標時間を30秒短く',endReached:'原稿の最後まで到達しました',languageName:'EN',languageTarget:'英語に切り替え'
       },
       en:{
@@ -341,7 +389,7 @@ SOFTWARE.</pre>
         pause:"Pause",resume:"Resume",starting:"Starting…",scriptStatistics:"Script statistics",decreaseSpeed:"Decrease speed",increaseSpeed:"Increase speed",decreaseDuration:"Shorten target time",increaseDuration:"Lengthen target time",decreaseFont:"Decrease text size",increaseFont:"Increase text size",helpKeyboardTitle:"Desktop keyboard shortcuts",helpKeyboardContext:"Use these in the reader, except during startup or while an input or slider is focused.",helpKeyboardSpace:"Space: pause / resume auto-scroll.",helpKeyboardArrows:"← / →: slow down / speed up auto-scroll. In Target time mode, lengthen / shorten the target by 30 seconds.",helpKeyboardRestart:"R: restart from the beginning.",helpKeyboardFullscreen:"F: try fullscreen in a supported browser.",helpKeyboardEscape:"Esc: return to the editor. In fullscreen, exit fullscreen first, then press Esc again.",helpKeyboardControls:"When a button is focused, Space / Enter activates that button. When the Reading position slider is focused, arrow keys adjust position.",
         readingPosition:'Reading position',helpPosition:'While paused, use Reading position to move from 0–100% without resetting elapsed reading time. Target time recalculates the pace for the time left. At 100% the session ends; use Restart to begin again. Position is not saved. Arrow keys adjust position when the slider is focused.',
         openText:'Open .txt',saveText:'Save .txt',downloadScript:'Save script as text',fileName:'Download filename',close:'Close',replaceTitle:'Replace the script?',replaceMessage:'This replaces the current script and its local auto-save with the selected file. Save the current script as .txt first if you want to keep it.',replace:'Replace',fileReading:'Reading file…',fileOpened:'Script file opened.',fileReview:'Confirm whether to replace the current script.',fileCanceled:'Import canceled. Your current script is unchanged.',fileType:'Choose a .txt file.',fileLarge:'Choose a file of 1 MiB (1,048,576 bytes) or less.',fileInvalid:'This is not valid UTF-8 text. Choose a .txt file saved as UTF-8.',fileEmpty:'The file contains no script. Your current script is unchanged.',fileReadFailed:'Could not read the file. Please select it again.',fileDownloaded:'UTF-8 text download started.',fileSaveFailed:'Could not start the download. Please try again.',helpFilesTitle:'Script files',helpFilesText:'Open .txt reads UTF-8 text up to 1 MiB, with or without a BOM. Replacing different existing text asks for confirmation. Line endings are normalized for editing; characters and paragraphs are preserved. Save .txt downloads the current script as UTF-8 with an editable filename. Files are never uploaded.',
-        buildInfo:'About this app',appVersion:'Version',appLicense:'License',builtAtLabel:'Built at',licenseTextTitle:'Full license text',readerRegion:'Teleprompter',
+        buildInfo:'About this app',appVersion:'Version',appLicense:'App license',builtAtLabel:'Built at',licenseTextTitle:'Full license text',readerRegion:'Teleprompter',
         pageLead:'Auto-scroll a script or read it card by card.',localOnly:'Fully local processing',scriptTitle:'Script',scriptHelp:'Paste or type your script.',characters:'Characters',lines:'Lines',estimated:'Est. time',savedLocally:'Auto-saved on device',savedNow:'Saved',saving:'Saving…',saveFailed:'Auto-save failed. Save a .txt copy.',clearScript:'Clear script',readingSettings:'Reading settings',paceMode:'Scroll pacing',speedMode:'Speed',durationMode:'Target time',fontSize:'Text size',alignment:'Alignment',alignLeft:'Left',alignCenter:'Center',mirror:'Mirror horizontally',mirrorHelp:'For beam-splitter teleprompter rigs.',cueLine:'Eye-line guide',cueLineHelp:'Show a subtle guide near the camera eye-line.',countdown:'3-second countdown',countdownHelp:'Gives you a moment to settle before scrolling starts.',wakeLock:'Keep screen awake',wakeLockHelp:'If supported, keeps the screen awake during playback or while cards are open.',fullscreen:'Try fullscreen',fullscreenHelp:'The teleprompter still works when fullscreen is unavailable.',startTeleprompter:'Start teleprompter',ready:'Ready',playing:'Playing',paused:'Paused',tapToResume:'Tap the center to resume',slowerTap:'Left: slower',pauseTap:'Center: pause / resume',fasterTap:'Right: faster',finished:'Reached the end',finishedHelp:'Restart the script or return to the editor.',restart:'Restart',backToEditor:'Back to editor',helpTitle:'How to use & notes',helpBasicTitle:'Basic use',helpBasic1:'Paste a script, adjust speed and text size, then tap “Start teleprompter”.',helpBasic2:'In the reader, tap the center to pause/resume. Tap the left edge to slow down and the right edge to speed up.',helpBasic3:'Target time automatically calculates the scroll rate so the end of the script arrives at the selected duration.',helpDisplayTitle:'Display',helpDisplayText: "Horizontal mirror mode is for beam-splitter rigs. The eye-line guide helps keep your reading position near the camera. The reader works even if the browser cannot enter fullscreen.",helpPrivacyTitle:'Privacy',helpPrivacyText:'The script and preferences are stored only in localStorage when available. There is no upload, analytics, ad tracking, camera, microphone, or location access.',helpLimitTitle:'Important notes',helpLimit1:'Screen Wake Lock and Fullscreen APIs vary by browser and page context. The core teleprompter remains usable if either feature is unavailable.',helpLimit2:'On shared devices, the script may remain in localStorage. Use “Clear script” after use or clear the browser site data.',helpLimit3:'Target time controls when the scroll reaches the end. It cannot measure your actual speaking pace or pauses.',clearConfirmTitle:'Clear the script?',clearConfirmMessage:'This also removes the locally saved script. This cannot be undone.',clearNotPersisted:'The script was cleared from the page, but the saved copy could not be updated. On shared devices, clear this site’s browser data.',cancel:'Cancel',clear:'Clear',emptyScript:'Enter a script before starting.',cleared:'Script cleared',wakeUnavailable:'Screen Wake Lock is not available in this environment',fullscreenUnavailable:'Fullscreen is not available in this environment',slower:'A little slower',faster:'A little faster',targetLonger:'Target time +30 sec',targetShorter:'Target time -30 sec',endReached:'Reached the end of the script',languageName:'JA',languageTarget:'Switch to Japanese'
       }
     };
@@ -725,6 +773,64 @@ SOFTWARE.</pre>
 
     showBuildInfo();updateLanguage();updateSummary();
   })();
+  </script>
+  <script data-bk-info-actions>
+    // Only public build metadata belongs on the clipboard.
+    (() => {
+      'use strict';
+      const panel = document.querySelector('[data-bk-panel="help"]');
+      const about = panel.querySelector('[data-bk-about]');
+      const info = about.querySelector('[data-bk-info]');
+      const copy = info.querySelector('[data-bk-copy]');
+      const status = info.querySelector('[role="status"]');
+      const selection = info.querySelector('[data-bk-select]');
+      let action = 0;
+      const japanese = () => document.documentElement.lang.startsWith('ja');
+      function clearFeedback() {
+        action++;
+        selection.hidden = true;
+        selection.value = '';
+        status.textContent = '';
+      }
+      function showBuildTime() {
+        const stamp = about.querySelector('#builtAt, #buildDate, #buildTime, #appBuildUtc, #buildMeta, [data-bk-time]');
+        if (stamp) stamp.textContent = info.dataset.built;
+      }
+      about.addEventListener('toggle', () => {
+        if (about.open) showBuildTime();
+        else clearFeedback();
+      });
+      about.querySelector('summary').addEventListener('click', showBuildTime);
+      function resetAbout() {
+        clearFeedback();
+        about.open = false;
+        about.querySelectorAll('details[open]').forEach(node => { node.open = false; });
+      }
+      panel.addEventListener('close', resetAbout);
+      if (panel.tagName === 'DIV') {
+        new MutationObserver(() => {
+          if (!panel.getClientRects().length) resetAbout();
+        }).observe(panel, {attributes:true, attributeFilter:['hidden','class','style','aria-hidden']});
+      }
+      copy.addEventListener('click', async () => {
+        clearFeedback();
+        const current = action;
+        const {name, version, built, variant, revision} = info.dataset;
+        const text = [name, 'v' + version, built, variant, revision].filter(Boolean).join(' / ');
+        try {
+          await navigator.clipboard.writeText(text);
+          if (action === current) status.textContent = japanese() ? 'コピーしました' : 'Copied';
+        } catch {
+          if (action !== current || !about.open) return;
+          status.textContent = japanese() ? '選択した文字を手動でコピーしてください。' : 'Copy the selected text manually.';
+          selection.setAttribute('aria-label', japanese() ? 'バージョン情報' : 'Version info');
+          selection.value = text;
+          selection.hidden = false;
+          selection.focus();
+          selection.select();
+        }
+      });
+    })();
   </script>
 </body>
 </html>

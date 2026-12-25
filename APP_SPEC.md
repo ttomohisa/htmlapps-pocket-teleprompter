@@ -62,7 +62,7 @@ A user can paste a script, tune the reading experience, start a distraction-free
 ## 6. UX decisions
 
 - Mobile-first from 320px upward.
-- The informational page footer is hidden at widths of 520px or less and retained on wider screens. The local-processing badge is hidden at 820px or less. A bottom-fixed Start action remains available at 820px or less.
+- The informational page footer is hidden at widths of 820px or less and retained on wider screens. The local-processing badge is hidden at 820px or less. A bottom-fixed Start action remains available at 820px or less.
 - The editor remains conventional and calm; align its bottom with the reading-settings column on desktop without constraining user resizing. The reader becomes full-screen-like and distraction-free.
 - The primary mobile action is a fixed-bottom “Start teleprompter” button.
 - Advanced settings stay visible but compact instead of hiding basic controls behind multiple dialogs.
@@ -104,3 +104,11 @@ Core editor and reader must work when opened via `file://`. Wake Lock and Fullsc
 ## Header visibility
 
 Keep the app name at consistent type metrics across languages, without a version badge in the header. Verify Japanese and English at 320px, 360px, 390px and desktop widths. Help closes via ×, Escape or a genuine backdrop click. Its final collapsed About this app section shows the version, MIT license and the real UTC build timestamp. The informational desktop footer shows the version, license and repository link.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.

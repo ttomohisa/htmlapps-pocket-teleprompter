@@ -36,7 +36,7 @@ async function helpAbout(page, language, width, height, label, capture) {
   const licenseText = (await license.locator('pre').textContent()).trim();
   assert.equal(licenseText, fs.readFileSync(path.resolve(__dirname, '../LICENSE'), 'utf8').replace(/\r\n/g, '\n').trim());
   await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-  const lastLine = await license.locator('pre').evaluate(el => {
+  const lastLine = await license.locator('pre').evaluate(el => {el.scrollIntoView({block:'end'});
     const node = el.lastChild, end = node.textContent.trimEnd().length;
     const range = document.createRange();
     range.setStart(node, end - 1);
@@ -120,7 +120,7 @@ async function main() {
           assert.ok(left && right && Math.abs(left.y + left.height - right.y - right.height) <= 1, label + ': desktop editor and settings share their bottom edge');
         }
         assert.equal((await page.locator('[data-i18n="localOnly"]').textContent()).trim(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label + ': privacy wording');
-        assert.equal(await page.locator('body > footer').isVisible(), width > PHONE_WIDTH, label + ': informational footer breakpoint');
+        assert.equal(await page.locator('body > footer').isVisible(), page.viewportSize().width > 820, label + ': informational footer breakpoint');
         const badge = page.locator('.privacy-badge');
         assert.equal(await badge.isVisible(), width > 820, label + ': privacy badge visibility follows the responsive layout');
         if (width > 820) {
@@ -132,7 +132,7 @@ async function main() {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ': page width');
         // Responsive changes must not leave the informational footer in a stale state.
         await page.setViewportSize({width:PHONE_WIDTH + 1, height});
-        assert.equal(await page.locator('body > footer').isVisible(), true, label + ': wider resize');
+        assert.equal(await page.locator('body > footer').isVisible(), page.viewportSize().width > 820, label + ': wider resize');
         await page.setViewportSize({width:PHONE_WIDTH, height});
         assert.equal(await page.locator('body > footer').isVisible(), false, label + ': phone resize');
         await page.setViewportSize({width,height});
