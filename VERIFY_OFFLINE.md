@@ -70,4 +70,4 @@ These are manual checks, separate from the deterministic Node runtime tests.
 - Confirm README.md, README.ja.md, APP_SPEC.md and CHANGELOG.md agree on the 30-second–20-minute Target time range, the collapsed download controls, the paused paragraph picker and Cards mode.
 - Compare README screenshots against the final Japanese/English UI. Replace outdated images before publication; automated tests do not verify screenshot freshness.
 - Play the Japanese and English demo clips in `assets/`. Check that the labels for paragraph jumps and Cards match the final app. Browser Kitty’s site may serve separately published copies; check those after the site updates.
-- After merge, inspect the v1.1.0 GitHub Release, its commit tag, and both downloadable HTML assets. The PR preview cannot prove that a future main-branch release has been published.
+- After merge, inspect the v1.1.1 GitHub Release, its commit tag, and both downloadable HTML assets. The PR preview cannot prove that a future main-branch release has been published.
