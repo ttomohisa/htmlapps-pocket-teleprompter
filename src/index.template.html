@@ -27,7 +27,7 @@
     button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:2px}
     .app-header{position:sticky;z-index:30;top:0;min-height:var(--header-height);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px) saturate(1.2)}
     .header-inner{width:min(1080px,100%);min-height:var(--header-height);margin:0 auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}
-    .brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto}.brand-mark svg{width:100%;height:100%;display:block}.brand-name{margin:0;font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto}.brand-mark svg{width:100%;height:100%;display:block}.brand-name{margin:0;font-size:17px;font-weight:700;line-height:1.2;min-width:0;overflow-wrap:anywhere}
     .header-actions{margin-left:auto;display:flex;align-items:center;gap:2px;flex:0 0 auto}.language-button,.header-icon-button{display:grid;place-items:center;width:44px;height:44px;padding:4px;border:0;background:transparent;color:var(--muted);font-weight:750;cursor:pointer}.language-button{font-size:12px;letter-spacing:.02em}.language-button:hover,.header-icon-button:hover{color:var(--text)}.header-icon-button svg{width:20px;height:20px}
     .main{width:min(1080px,100%);margin:0 auto;padding:18px clamp(14px,2.8vw,30px) 42px}.page-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 2px 14px}.page-intro p{margin:0;max-width:780px;color:var(--muted);font-size:14px;line-height:1.6}.privacy-badge{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:7px 0;border:0;border-radius:0;color:var(--accent);background:transparent;font-size:12px;font-weight:500;white-space:nowrap}.privacy-badge svg{width:15px;height:15px}
     .workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.card{border:1px solid var(--line);border-radius:12px;background:var(--surface)}.editor-card{min-width:0}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 10px}.card-head h2{margin:0;font-size:16px}.card-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.editor-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.editor-heading h2{flex:0 0 auto}.button.open-text-button{min-height:44px;padding:6px 10px;font-size:12px}.stats{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 10px;padding-top:9px}.stat-chip{display:flex;align-items:baseline;gap:4px;white-space:nowrap;color:var(--muted);font-size:11px}.stat-chip+.stat-chip{padding-inline-start:10px;border-inline-start:1px solid var(--line)}.stat-chip strong{color:var(--text);font-size:12px;font-variant-numeric:tabular-nums}
@@ -248,7 +248,7 @@
 
   <footer data-bk-footer id="editorFooter">
     <div class="footer-inner">
-      <div class="footer-meta"><span id="footerVersion">v1.1.0</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
+      <div class="footer-meta"><span id="footerVersion">v1.1.1</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
       <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-pocket-teleprompter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.09c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.65 1.22 3.29.93.1-.73.4-1.22.71-1.5-2.49-.28-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.16-3.01-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.79 1.16 1.79 1.16 3.01 0 4.3-2.62 5.25-5.12 5.53.41.35.76 1.02.76 2.07v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
     </div>
   </footer>
@@ -311,7 +311,7 @@
           <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <dl class="about-list">
-          <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">1.1.0</dd></div>
+          <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">1.1.1</dd></div>
           <div class="about-row"><dt data-i18n="appLicense">本体ライセンス</dt><dd>MIT License</dd></div>
           <div class="about-row"><dt data-i18n="builtAtLabel">生成日時</dt><dd><time id="builtAt">—</time></dd></div>
         </dl>
