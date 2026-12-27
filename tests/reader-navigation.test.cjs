@@ -486,7 +486,7 @@ test('manual cards are opt-in, bounded, literal and restart without retaining a 
   await h.el('startButton').click();assert.equal(h.el('cardPosition').textContent,'1 / 3');
   await h.el('readerExit').click();await h.el('scrollReaderMode').click();
   assert.equal(h.el('paceSettings').hidden,false);assert.equal(h.saved().duration,240);
-  await h.el('startButton').click();assert.equal(h.el('readerContent').textContent,text);assert.equal(h.el('readerScroller').attrs.tabindex,undefined);
+  await h.el('startButton').click();assert.equal(h.el('readerContent').textContent,text);assert.equal(h.el('readerScroller').attrs.tabindex,'0');
 });
 
 test('manual mode keeps the screen awake only for a foreground reader without starting playback', async () => {
