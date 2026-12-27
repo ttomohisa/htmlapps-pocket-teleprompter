@@ -156,3 +156,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.1
 
 Wrap the app name on narrow screens with enlarged text to keep Help and Language within reach.
+
+## v1.1.2
+
+Press Tab to focus the script and scroll with the keyboard.

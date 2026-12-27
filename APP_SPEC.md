@@ -3,7 +3,7 @@
 ## 1. Product identity
 
 - **Name:** Pocket Teleprompter
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **Purpose:** Turn a smartphone or browser window into an installation-free teleprompter for speeches, video recording, interviews, presentations, and rehearsal.
 - **Primary users:** Smartphone users who need a teleprompter occasionally and do not want to install an app or upload a script.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`
@@ -116,3 +116,7 @@ Keep the app name at consistent type metrics across languages, without a version
 ## v1.1.1 — Interaction requirements
 
 Wrap the app name on narrow screens with enlarged text to keep Help and Language within reach.
+
+## v1.1.2 — Interaction requirements
+
+Press Tab to focus the script and scroll with the keyboard.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-27
+
+- Press Tab to focus the script and scroll with the keyboard.
+
 ## 1.1.1 - 2026-12-26
 
 - Wrap the app name on narrow screens with enlarged text to keep Help and Language within reach.
